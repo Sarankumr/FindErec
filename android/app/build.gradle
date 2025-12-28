@@ -1,0 +1,140 @@
+apply plugin: "com.android.application"
+apply plugin: "org.jetbrains.kotlin.android"
+apply plugin: "com.facebook.react"
+apply plugin: "com.google.gms.google-services"  // ✅ Keep only one
+apply plugin: "com.google.firebase.crashlytics" 
+ 
+/**
+* React Native build configuration
+* 👇 Added this block to disable Metro watch mode in release bundling
+*/
+// 🔧 Force Gradle to use explicit Node binary
+def nodeExecutableAndArgs = ["/opt/homebrew/bin/node"]
+project.ext.react = [
+    nodeExecutableAndArgs: nodeExecutableAndArgs,
+    entryFile: "index.js",
+    bundleInRelease: true, // must be true to bundle assets
+    codegenExcludes: ["**/react-native-config/**"],
+    extraPackagerArgs: ["--reset-cache", "--no-watcher"]
+]
+ 
+ 
+react {
+    /* Autolinking */
+    autolinkLibrariesWithApp()
+}
+ 
+def enableProguardInReleaseBuilds = false
+def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
+ 
+// 🔑 Load keystore.properties
+def keystorePropertiesFile = rootProject.file("keystore.properties")
+def keystoreProperties = new Properties()
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+ 
+android {
+    compileSdk rootProject.ext.compileSdkVersion
+    ndkVersion rootProject.ext.ndkVersion
+    buildToolsVersion rootProject.ext.buildToolsVersion
+ 
+    namespace "com.finderec"
+ 
+    defaultConfig {
+        applicationId "com.finderec"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 8
+        versionName "1.0.0"
+         externalNativeBuild {
+        cmake {
+            cppFlags "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
+        }
+    }
+ 
+    }
+ 
+    signingConfigs {
+        release {
+            if (keystorePropertiesFile.exists()) {
+                storeFile file(keystoreProperties['storeFile'])
+                storePassword keystoreProperties['storePassword']
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+            }
+        }
+        debug {
+            storeFile file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+ 
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+             firebaseCrashlytics {
+                mappingFileUploadEnabled false
+            }
+        }
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+              // ✅ Enhanced Crashlytics configuration for release
+            firebaseCrashlytics {
+                mappingFileUploadEnabled true
+                nativeSymbolUploadEnabled true  // Captures native crashes
+                unstrippedNativeLibsDir 'build/intermediates/merged_native_libs/release/out/lib'
+            }
+        }
+    }
+ 
+    buildFeatures {
+        viewBinding true
+    }
+ 
+    // ✅ Correct placement for JNI alignment and packaging
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging = false  // ✅ ensures .so files use 16KB alignment
+        }
+        pickFirst 'lib/x86/libc++_shared.so'
+        pickFirst 'lib/x86_64/libc++_shared.so'
+        pickFirst 'lib/armeabi-v7a/libc++_shared.so'
+        pickFirst 'lib/arm64-v8a/libc++_shared.so'
+        exclude "lib/**/libconceal.so"
+    }
+ 
+    // ✅ Ensure NDK is r26+ (Android 15 requirement)
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+ 
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+}
+ 
+ 
+ 
+dependencies {
+    implementation("com.facebook.react:react-android")
+    implementation project(':react-native-vector-icons')
+
+     implementation(platform("com.google.firebase:firebase-bom:33.5.1"))
+    implementation("com.google.firebase:firebase-analytics")
+    implementation("com.google.firebase:firebase-crashlytics")
+
+    if (hermesEnabled.toBoolean()) {
+        implementation("com.facebook.react:hermes-android")
+    } else {
+        implementation jscFlavor
+    }
+}
+ 
+apply from: file("../../node_modules/react-native-vector-icons/fonts.gradle")

@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">findeREC</string>
+    <string name="add_widget">Add widget</string>
+    <string name="appwidget_text">Welcome to findeREC!</string>
+    <string name="app_widget_description">In urgent situations, this widget provides quick access to your emergency contacts—simply scan the eREC ID QR Code shown on your phone’s locked screen</string>
+</resources>

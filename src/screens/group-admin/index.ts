@@ -1,0 +1,1 @@
+export * from './pages/post-register/post-account-summary'

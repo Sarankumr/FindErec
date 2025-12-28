@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "502763648729",
+    "project_id": "finderec-reporting",
+    "storage_bucket": "finderec-reporting.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:502763648729:android:de1f224fffe5ef9e7770c8",
+        "android_client_info": {
+          "package_name": "com.finderec"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBkDHsVDBw-p2OFK3ly1q0jEak_QNDTgTs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

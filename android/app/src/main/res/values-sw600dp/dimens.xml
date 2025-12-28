@@ -1,0 +1,17 @@
+
+
+<resources>
+    <dimen name="qr_code_size">160dp</dimen>
+    <dimen name="widget_padding">20dp</dimen>
+</resources>
+<!--                 android:text="User Name" -->
+<!--                 android:textColor="#992835" -->
+<!--                 android:textSize="16sp" -->
+<!--                 android:layout_marginLeft="5dp" -->
+<!--                 android:layout_marginTop="5dp" /> -->
+<!--  -->
+<!--             <TextView -->
+<!--                 android:id="@+id/widget_member_id" -->
+<!--                 android:layout_width="wrap_content" -->
+<!--                 android:layout_height="wrap_content" -->
+<!--                 android:text="Member ID - 000" -->

@@ -1,0 +1,40 @@
+export const basicMembershipData = [
+    'Secure Online Web Database (eREC) for Adult Memberships',
+    'Limited Emergency Contact Listing',
+    'Real Time Information Updates',
+    'Online Information Availability',
+    'Call Center Information Availability',
+    'Personalized eREC Cards for Adults',
+    'Special Alert Message for Each Member',
+    'Security Access Code',
+    'Various Privacy Settings',
+    'Email Update Remainders',
+];
+export const premiumMembershipData = [
+    'Secure Online Web Database (eREC) for Adult Memberships',
+    'Secure Online Web Database (eREC) for Child Memberships',
+    'Unlimited Emergency Contact Listing',
+    'Real Time Information Updates',
+    'Online Information Availability',
+    'Call Center Information Availability',
+    'Personalized eREC Cards for Adults',
+    'Personalized eREC Cards for Children',
+    'Special Alert Message for Each Member',
+    'Security Access Code',
+    'Various Privacy Settings',
+    'Email Update Remainders',
+];
+
+export const premiumMembershipadditionalData = [
+    'School Emergency Contact Authorization Form',
+    'School Emergency Contact Automatic Update',
+    'Employer Emergency Contact Automatic Update',
+    'Group Emergency Contact Automatic Update',
+    'Schools - Online Access to UNLIMITED Emergency Contacts for all Students',
+    'Schools - Downloadable Listings of Emergency Contacts for all Students ',
+    'Schools - Printable eREC Member Cards for all Students ',
+    'Groups - Online Access to UNLIMITED Emergency Contacts for all Students',
+    'Groups - Downloadable Listings of Emergency Contacts for all Students',
+    'Groups - Printable eREC Member Cards for all Students',
+    'Account Administrators Management',
+];

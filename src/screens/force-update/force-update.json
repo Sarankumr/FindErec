@@ -1,0 +1,35 @@
+{
+    "error_msg": {},
+    "store_url": {
+        "android": "https://play.google.com/store/apps/details?id=com.",
+        "ios": "https://apps.apple.com/app/idYOUR_APP_ID"
+    },
+    "title": "Update Required",
+    "description": "A new version of the app is available. Please update to continue using the app.",
+    "latest_version": "0.2",
+    "older_version": "0.1",
+    "is_force_update": true,
+    "is_update": true,
+    "UpdateEnhancements": [
+        {
+            "point": "Periodic Update Checks",
+            "description": "Implement periodic checks for updates on app foreground or at regular intervals (e.g., every few hours) to ensure timely detection of new updates."
+        },
+        {
+            "point": "User-Friendly Error Handling",
+            "description": "Display user-friendly UI notifications (toast, alert) for update check failures instead of only logging errors to the console."
+        },
+        {
+            "point": "Mandatory Force Updates",
+            "description": "Differentiate between flexible and mandatory updates in the update modal, enforcing app restart and update installation for critical updates."
+        },
+        {
+            "point": "Retry Logic with Backoff",
+            "description": "Add retry mechanisms with exponential backoff for failed update checks or downloads to improve reliability under poor network conditions."
+        },
+        {
+            "point": "iOS Update Notification",
+            "description": "Fetch the latest iOS app version from an API or App Store and prompt users with a modal to manually update via the App Store link, similar to Android's flexible update."
+        }
+    ]
+}

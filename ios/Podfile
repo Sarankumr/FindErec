@@ -1,0 +1,104 @@
+# ------------------------------------------------------------
+# Podfile for FindErec React Native App
+# Compatible with React Native 0.80.2 + Hermes + Firebase (latest stable)
+# ------------------------------------------------------------
+
+source 'https://github.com/CocoaPods/Specs.git'
+
+# require File.join(
+#   File.dirname(`node --print "require.resolve('react-native/package.json')"`),
+#   "scripts/react_native_pods.rb"
+# )
+
+require_relative '../node_modules/react-native/scripts/react_native_pods'
+require_relative '../node_modules/@react-native-community/cli-platform-ios/native_modules'
+
+
+platform :ios, '16.0'
+
+prepare_react_native_project!
+
+linkage = ENV['USE_FRAMEWORKS']
+if linkage != nil
+  Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
+  use_frameworks! :linkage => linkage.to_sym
+end
+
+target 'FindErec' do
+  config = use_native_modules!
+  use_frameworks! :linkage => :static
+  use_modular_headers! # ✅ Helps avoid Firebase header issues
+
+  $RNFirebaseAsStaticFramework = true
+
+  # ✅ Lottie iOS compatibility
+  pod 'lottie-ios', '4.5.0'
+
+  # ✅ Firebase SDKs — latest stable, matches RN Firebase 23.5.0
+  pod 'Firebase/CoreOnly', '12.4.0'
+  pod 'Firebase/Analytics', '12.4.0'
+  pod 'Firebase/Crashlytics', '12.4.0'
+  pod 'Firebase/Messaging', '12.4.0'
+
+  # ✅ React Native setup with Hermes
+  use_react_native!(
+    :path => config[:reactNativePath],
+    :app_path => "#{Pod::Config.instance.installation_root}/..",
+    :hermes_enabled => true,
+    :fabric_enabled => false,
+    :new_arch_enabled => false
+  )
+
+  post_install do |installer|
+    react_native_post_install(
+      installer,
+      config[:reactNativePath],
+      :mac_catalyst_enabled => false,
+    )
+
+    # ------------------------------------------------------------
+    # ✅ Build configuration patches
+    # ------------------------------------------------------------
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |config|
+        # Hermes requires iOS 16.0+
+        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '16.0'
+        config.build_settings['SWIFT_VERSION'] = '5.0'
+        config.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++20'
+        config.build_settings['CLANG_CXX_LIBRARY'] = 'libc++'
+
+        config.build_settings['HEADER_SEARCH_PATHS'] ||= ['$(inherited)']
+        config.build_settings['HEADER_SEARCH_PATHS'] << "$(SRCROOT)/../../node_modules/react-native/React/**"
+      end
+    end
+
+    # ✅ Ensure Hermes builds with dSYM for debugging (needed for Crashlytics symbol upload)
+    installer.pods_project.targets.each do |target|
+      if ['hermes', 'hermes-engine'].include?(target.name)
+        target.build_configurations.each do |config|
+          config.build_settings['DEBUG_INFORMATION_FORMAT'] = 'dwarf-with-dsym'
+        end
+      end
+    end
+
+    # === FIX CODEGEN NODE PATH ===
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '16.0'
+      config.build_settings['SWIFT_VERSION'] = '5.0'
+    end
+
+   # Fix [CP-User] Generate Specs script
+    target.shell_script_build_phases.each do |phase|
+      if phase.name.include?("Generate Specs")
+        # Replace the entire export line with correct node path
+        phase.shell_script = phase.shell_script.gsub(
+          /export NODE_BINARY=node\n/,
+          "export NODE_BINARY=/opt/homebrew/bin/node\n"
+        )
+      end
+    end
+  end
+
+  end
+end
